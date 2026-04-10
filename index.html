@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Fortune ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --p-pink: #ffcce0; --s-pink: #fff0f5; --d-pink: #ff85a1; }
+        body { font-family: 'Kanit', sans-serif; background: var(--s-pink); display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 30px; border-radius: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); max-width: 400px; width: 100%; text-align: center; }
+        h1 { color: var(--d-pink); }
+        input, select { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid var(--p-pink); border-radius: 15px; font-family: 'Kanit'; box-sizing: border-box; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 15px; cursor: pointer; font-weight: 600; margin-top: 10px; transition: 0.3s; }
+        .btn-free { background: var(--p-pink); color: white; }
+        .btn-vip { background: var(--d-pink); color: white; }
+        .result { margin-top: 20px; padding: 15px; border: 2px dashed var(--p-pink); border-radius: 20px; display: none; background: #fff9fb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🌸 ดูดวงมินิมอล 🌸</h1>
+        <input type="text" id="name" placeholder="ชื่อของคุณ">
+        <select id="day">
+            <option value="">เลือกวันเกิด</option>
+            <option>วันอาทิตย์</option><option>วันจันทร์</option><option>วันอังคาร</option>
+            <option>วันพุธ</option><option>วันพฤหัสบดี</option><option>วันศุกร์</option><option>วันเสาร์</option>
+        </select>
+        <select id="zodiac">
+            <option value="">เลือกราศี</option>
+            <option>มังกร</option><option>กุมภ์</option><option>มีน</option><option>เมษ</option>
+            <option>พฤษภ</option><option>เมถุน</option><option>กรกฎ</option><option>สิงห์</option>
+            <option>กันย์</option><option>ตุลย์</option><option>พิจิก</option><option>ธนู</option>
+        </select>
+        <button class="btn btn-free" onclick="fortune('free')">เขย่าเซียมซีฟรี ✨</button>
+        <button class="btn btn-vip" onclick="fortune('vip')">เซียมซี VIP (29.-) 💎</button>
+        <div id="result" class="result">
+            <b id="resName"></b><br><span id="resText"></span>
+        </div>
+    </div>
+
+    <script>
+        function fortune(type) {
+            const name = document.getElementById('name').value;
+            if(!name) return alert('บอกชื่อเค้าก่อนน้า');
+            const res = document.getElementById('result');
+            const texts = type === 'free' ? 
+                ["วันนี้มีเกณฑ์รับทรัพย์เบาๆ", "คนใกล้ตัวจะนำโชคมาให้", "งานที่ทำอยู่จะสำเร็จด้วยดี"] :
+                ["💎 พลิกชีวิต! หยิบจับอะไรเป็นเงินทอง", "💎 เนื้อคู่ที่รอคอยกำลังจะปรากฏตัว", "💎 มีเกณฑ์ได้ลาภลอยก้อนใหญ่ในเร็ววัน"];
+            
+            document.getElementById('resName').innerText = "คุณ " + name;
+            document.getElementById('resText').innerText = texts[Math.floor(Math.random()*texts.length)];
+            res.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
